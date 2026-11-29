@@ -531,15 +531,17 @@ function renderTabBody() {
   const el = document.getElementById('modal-tab-body');
   if (modalState.tab === 'invitado') {
     el.innerHTML = `
-      <div class="field"><label>${I18n.t('nameLabel')}</label><input id="g-nombre" type="text" placeholder="${I18n.t('yourNamePlaceholder')}" /></div>
+      <div class="field"><label>${I18n.t('nameOptionalLabel')}</label><input id="g-nombre" type="text" placeholder="${I18n.t('yourNamePlaceholder')}" /></div>
       <div class="field"><label>${I18n.t('phoneOptionalLabel')}</label><input id="g-telefono" type="tel" placeholder="${I18n.t('phonePlaceholder')}" /></div>
+      <div class="field"><label>${I18n.t('emailOptionalLabel')}</label><input id="g-email" type="email" placeholder="${I18n.t('emailPlaceholder')}" /></div>
+      <p class="subt">${I18n.t('guestInvoiceNote')}</p>
       <button class="primary-btn" id="g-submit" type="button">${I18n.t('continueGuestBtn')}</button>
     `;
     document.getElementById('g-submit').onclick = () => {
       const nombre = document.getElementById('g-nombre').value.trim();
-      if (!nombre) return showModalError(I18n.t('writeNameError'));
       const telefono = document.getElementById('g-telefono').value.trim();
-      Session.ensureGuest(nombre, telefono);
+      const email = document.getElementById('g-email').value.trim();
+      Session.ensureGuest(nombre, telefono, email);
       updateAccountPill();
       afterIdentified();
     };
@@ -635,7 +637,12 @@ async function submitOrder() {
     const cliente =
       s && s.tipo === 'cliente'
         ? { tipo: 'cliente', nombre: s.nombre, telefono: s.telefono, email: s.email }
-        : { tipo: 'invitado', nombre: (s && s.nombre) || 'Invitado', telefono: (s && s.telefono) || '' };
+        : {
+            tipo: 'invitado',
+            nombre: (s && s.nombre) || 'Invitado',
+            telefono: (s && s.telefono) || '',
+            email: (s && s.email) || '',
+          };
 
     await refreshTrackedOrders();
     const abierto = activeTrackedOrderToday();

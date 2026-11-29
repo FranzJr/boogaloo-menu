@@ -64,6 +64,7 @@ function hideAllViews() {
   document.getElementById('hygiene-view').style.display = 'none';
   document.getElementById('ventas-view').style.display = 'none';
   document.getElementById('recibos-view').style.display = 'none';
+  document.getElementById('notificaciones-view').style.display = 'none';
 }
 
 function showLogin(message) {
@@ -531,6 +532,11 @@ document.getElementById('hub-recibos-btn').addEventListener('click', () => (loca
 document.getElementById('rcl-back-btn').addEventListener('click', goHub);
 document.getElementById('rcl-logout-btn').addEventListener('click', doLogout);
 document.getElementById('rcl-refresh-btn').addEventListener('click', () => loadRecibos(false));
+
+document.getElementById('hub-notificaciones-btn').addEventListener('click', () => (location.hash = 'notificaciones'));
+document.getElementById('ntf-back-btn').addEventListener('click', goHub);
+document.getElementById('ntf-logout-btn').addEventListener('click', doLogout);
+document.getElementById('ntf-refresh-btn').addEventListener('click', () => loadNotificaciones(false));
 document.getElementById('vt-back-btn').addEventListener('click', goHub);
 document.getElementById('vt-logout-btn').addEventListener('click', doLogout);
 document.getElementById('vt-refresh-btn').addEventListener('click', () => loadVentas(false));
@@ -1709,6 +1715,7 @@ function onLangChange() {
   if (document.getElementById('hygiene-view').style.display !== 'none') renderHygieneCalendar();
   if (document.getElementById('ventas-view').style.display !== 'none' && vtData) renderVentas();
   if (document.getElementById('recibos-view').style.display !== 'none') renderRecibos();
+  if (document.getElementById('notificaciones-view').style.display !== 'none') renderNotificaciones();
 }
 
 renderLangSelect(document.getElementById('admin-lang-slot'));
@@ -1718,6 +1725,7 @@ renderLangSelect(document.getElementById('reservas-lang-slot'));
 renderLangSelect(document.getElementById('analytics-lang-slot'));
 renderLangSelect(document.getElementById('vt-lang-slot'));
 renderLangSelect(document.getElementById('rcl-lang-slot'));
+renderLangSelect(document.getElementById('ntf-lang-slot'));
 renderLangSelect(document.getElementById('menu-lang-slot'));
 renderLangSelect(document.getElementById('inscripciones-lang-slot'));
 renderLangSelect(document.getElementById('inventario-lang-slot'));
@@ -1735,6 +1743,7 @@ const ROUTES = {
   analitica: showAnalytics,
   ventas: showVentas,
   recibos: showRecibos,
+  notificaciones: showNotificaciones,
   higiene: showHygiene,
   config: () => {
     showMenuAdmin();

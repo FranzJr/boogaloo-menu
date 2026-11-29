@@ -39,10 +39,10 @@ const Session = {
     return !!(this.data && (this.data.tipo === 'cliente' || this.data.nombre));
   },
 
-  ensureGuest(nombre, telefono) {
+  ensureGuest(nombre, telefono, email) {
     const guestId =
       (this.data && this.data.guestId) || 'INV-' + Math.random().toString(36).slice(2, 10);
-    this.save({ tipo: 'invitado', guestId, nombre, telefono });
+    this.save({ tipo: 'invitado', guestId, nombre, telefono, email: email || '' });
     return this.data;
   },
 

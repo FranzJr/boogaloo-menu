@@ -50,6 +50,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="primary-btn" id="hub-analytics-btn" type="button" style="width:100%; margin-bottom:10px;">Analítica</button>
     <button class="primary-btn" id="hub-ventas-btn" type="button" style="width:100%; margin-bottom:10px;">Ventas</button>
     <button class="primary-btn" id="hub-recibos-btn" type="button" style="width:100%; margin-bottom:10px;">Recibos</button>
+    <button class="primary-btn" id="hub-notificaciones-btn" type="button" style="width:100%; margin-bottom:10px;">Notificaciones</button>
     <button class="primary-btn" id="hub-higiene-btn" type="button" style="width:100%; margin-bottom:10px;">Control sanitario</button>
     <span class="who" id="hub-who-label" style="display:block; margin-top:14px;"></span>
     <button class="link-btn" id="hub-logout-btn" type="button">Cerrar sesión</button>
@@ -202,6 +203,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="rcl-list"></div>
   </div>
 
+  <!-- Vista de Notificaciones: correos de recibos, reservas, pedidos, inscripciones y envíos,
+       con su estado de lectura (ver js/notificaciones.js) -->
+  <div class="admin-shell" id="notificaciones-view" style="display:none;">
+    <div class="admin-sticky-top">
+      <div class="admin-topbar">
+        <h1><span id="ntf-title">Notificaciones</span></h1>
+        <div>
+          <span id="ntf-lang-slot"></span>
+          <button class="link-btn" id="ntf-back-btn" type="button">← Volver</button>
+          <span class="who" id="ntf-who-label"></span>
+          <button class="link-btn" id="ntf-logout-btn" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+    <p class="subt" id="ntf-status"></p>
+    <div class="filter-row" id="ntf-filters"></div>
+    <button class="ghost-btn" id="ntf-refresh-btn" type="button" style="margin:10px 0 14px;"></button>
+    <div id="ntf-list"></div>
+  </div>
+
   <!-- Vista de Ventas y Buyer persona (solo admin) -->
   <div class="admin-shell" id="ventas-view" style="display:none;">
     <div class="admin-sticky-top">
@@ -341,6 +362,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="js/analytics-data.js"></script>
   <script src="js/ventas.js"></script>
   <script src="js/recibos.js"></script>
+  <script src="js/notificaciones.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

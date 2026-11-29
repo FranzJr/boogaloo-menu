@@ -82,8 +82,10 @@ function renderIdentityTabBody() {
   const el = document.getElementById('rs-tab-body');
   if (identityState.tab === 'invitado') {
     el.innerHTML = `
-      <div class="field"><label>${I18n.t('nameLabel')}</label><input id="rs-g-nombre" type="text" placeholder="${I18n.t('yourNamePlaceholder')}" /></div>
+      <div class="field"><label>${I18n.t('nameOptionalLabel')}</label><input id="rs-g-nombre" type="text" placeholder="${I18n.t('yourNamePlaceholder')}" /></div>
       <div class="field"><label>${I18n.t('phoneOptionalLabel')}</label><input id="rs-g-telefono" type="tel" placeholder="${I18n.t('phonePlaceholder')}" /></div>
+      <div class="field"><label>${I18n.t('emailOptionalLabel')}</label><input id="rs-g-email" type="email" placeholder="${I18n.t('emailPlaceholder')}" /></div>
+      <p class="subt">${I18n.t('guestInvoiceNote')}</p>
     `;
   } else if (identityState.tab === 'login') {
     el.innerHTML = `
@@ -137,7 +139,8 @@ function getClienteInfo() {
     const nombreEl = document.getElementById('rs-g-nombre');
     const nombre = nombreEl ? nombreEl.value.trim() : '';
     const telefono = document.getElementById('rs-g-telefono').value.trim();
-    return nombre ? { tipo: 'invitado', nombre, telefono } : null;
+    const email = document.getElementById('rs-g-email').value.trim();
+    return { tipo: 'invitado', nombre: nombre || 'Invitado', telefono, email };
   }
   return null;
 }
@@ -210,7 +213,7 @@ document.getElementById('rs-submit-btn').addEventListener('click', async () => {
 
   const cliente = getClienteInfo();
   if (!cliente) {
-    return showRsError(!Session.isLoggedIn() && identityState.tab !== 'invitado' ? I18n.t('rsCompleteIdentityError') : I18n.t('writeNameError'));
+    return showRsError(I18n.t('rsCompleteIdentityError'));
   }
 
   const personas = parseInt(document.getElementById('rs-personas').value, 10);
