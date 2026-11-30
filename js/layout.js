@@ -54,6 +54,7 @@ const NAV_STAFF = [
   { id: 'inscripciones', href: 'admin.html#eventos', key: 'navInscripciones' },
   { id: 'nomina', href: 'nomina.html', key: 'hubNominaBtn' },
   { id: 'recibos', href: 'admin.html#recibos', key: 'rclHubBtn' },
+  { id: 'notificaciones', href: 'admin.html#notificaciones', key: 'navNotificaciones' },
   { id: 'higiene', href: 'admin.html#higiene', key: 'hubHigieneBtn' },
 ];
 const NAV_ADMIN = [
