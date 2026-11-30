@@ -408,6 +408,37 @@ const STORY12_PARRAFOS = {
   ],
 };
 
+const STORY13_PARRAFOS = {
+  es: [
+    'Hay platos que no se piden cuando ya se tiene hambre, sino antes. El sancocho colombiano es uno: una olla grande, carne en trozos, plátano, yuca, papa y mazorca, todo cociéndose a fuego bajo durante horas hasta que el caldo se vuelve espeso y los sabores dejan de ser separados. Nadie lo apura, y por eso sabe como sabe.',
+    'En Japón existe una idea hermana: el nabe (鍋), la olla que se pone en el centro de la mesa. Cada quien se sirve del mismo caldo, y la olla sigue hirviendo mientras se conversa. En los días fríos de diciembre, cualquier casa de Nagoya conoce ese vapor sobre la mesa.',
+    'En los dos casos, el plato no es solo lo que hay dentro de la olla, sino la espera y la compañía alrededor. Una olla compartida avisa de antemano que la comida va a ser un rato largo, no una parada rápida.',
+    'En Boogaloo todo se prepara fresco, y los platos fuertes como el sancocho y la bandeja paisa llevan su tiempo. Por eso le pedimos que los encargue con antelación: así los cocinamos justo para su mesa, y el servicio es más rápido cuando usted llega.',
+    'Si viene con amigos o en familia, elijan juntos lo que van a comer y avísenos. Lo esperamos en Boogaloo con la olla lista y la mesa puesta.',
+  ],
+  en: [
+    'Some dishes are not ordered when you are already hungry, but before. Colombian sancocho is one of them: a big pot, chunks of meat, plantain, yuca, potato and corn on the cob, all simmering on low heat for hours until the broth turns thick and the flavors stop being separate. Nobody rushes it, and that is why it tastes the way it does.',
+    'Japan has a sister idea: nabe (鍋), the pot set in the middle of the table. Everyone serves themselves from the same broth, and the pot keeps simmering while people talk. On the cold days of December, every home in Nagoya knows that steam over the table.',
+    'In both cases, the dish is not only what is inside the pot, but the wait and the company around it. A shared pot announces in advance that the meal will be a long one, not a quick stop.',
+    'At Boogaloo everything is prepared fresh, and main dishes like sancocho and bandeja paisa take their time. That is why we ask you to order them in advance: we cook them just for your table, and service is faster when you arrive.',
+    'If you come with friends or family, choose together what you will eat and let us know. We are waiting for you at Boogaloo with the pot ready and the table set.',
+  ],
+  ja: [
+    'お腹がすいてから頼むのではなく、その前に頼む料理があります。コロンビアのサンコーチョはそのひとつ。大きな鍋に、大きく切った肉、プラタノ（調理用バナナ）、ユカ、じゃがいも、とうもろこしを入れ、弱火で何時間も煮込みます。スープがとろりとするころには、それぞれの味の境目がなくなっています。誰も急がない。だから、あの味になるのです。',
+    '日本にも、よく似た考え方があります。食卓の真ん中に置かれる鍋です。同じスープを皆で分け合い、話をしている間も鍋はぐつぐつと煮えています。十二月の寒い日、名古屋のどの家庭にも、食卓にのぼるあの湯気があるでしょう。',
+    'どちらも、料理は鍋の中身だけではなく、待つ時間とまわりにいる人たちのことです。分け合う鍋は、食事がゆっくりした時間になることを、あらかじめ教えてくれます。',
+    'Boogalooでは、すべてのお料理を新鮮な食材でつくっています。サンコーチョやバンデハ・パイサのようなメイン料理は、じっくり時間がかかります。だから、事前のご注文をお願いしています。お客様のテーブルに合わせて仕上げるので、ご来店のときにはスムーズにお出しできます。',
+    'ご友人やご家族とお越しの際は、何を食べるか一緒に決めて、お知らせください。鍋の準備をして、テーブルを整えてお待ちしています。',
+  ],
+  pt: [
+    'Há pratos que não se pedem quando já se está com fome, mas antes. O sancocho colombiano é um deles: uma panela grande, carne em pedaços, banana-da-terra, mandioca, batata e espiga de milho, tudo cozinhando em fogo baixo por horas, até que o caldo fique espesso e os sabores deixem de ser separados. Ninguém apressa, e é por isso que tem o sabor que tem.',
+    'No Japão existe uma ideia irmã: o nabe (鍋), a panela colocada no meio da mesa. Cada um se serve do mesmo caldo, e a panela continua fervendo enquanto se conversa. Nos dias frios de dezembro, toda casa de Nagoya conhece esse vapor sobre a mesa.',
+    'Nos dois casos, o prato não é só o que está dentro da panela, mas a espera e a companhia ao redor. Uma panela compartilhada avisa de antemão que a refeição vai ser demorada, e não uma parada rápida.',
+    'No Boogaloo tudo é preparado na hora, e os pratos principais como o sancocho e a bandeja paisa levam o seu tempo. Por isso pedimos que os encomende com antecedência: assim cozinhamos justo para a sua mesa, e o serviço é mais rápido quando você chega.',
+    'Se vier com amigos ou em família, escolham juntos o que vão comer e nos avisem. Esperamos por vocês no Boogaloo, com a panela pronta e a mesa posta.',
+  ],
+};
+
 const STORIES = [
   {
     key: 'story1',
@@ -526,6 +557,16 @@ const STORIES = [
     color: 'gold',
     image: 'img/platos/postre-milhojas.jpg',
     imageAlt: 'Primer plano de la milhojas de arequipe de Boogaloo, capas de hojaldre y arequipe',
+    credit: null,
+  },
+  {
+    key: 'story13',
+    date: '2026-11-30',
+    parrafos: STORY13_PARRAFOS,
+    titleKey: 'blogStory13Title',
+    color: 'red',
+    image: 'img/platos/bandeja-paisa.jpg',
+    imageAlt: 'La bandeja paisa de Boogaloo servida en un solo plato con frijoles, arroz, carne, chorizo, huevo y aguacate',
     credit: null,
   },
 ];
