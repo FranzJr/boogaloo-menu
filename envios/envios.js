@@ -192,7 +192,10 @@ function renderCatalog() {
           <p class="fz-card-desc">${ei(p.desc)}</p>
           <p class="fz-card-ideal">${ei(p.idealPara)}</p>
           <button type="button" class="fz-reheat-toggle" data-reheat="${p.id}">${I18n.t('fzReheatTitle')}</button>
-          <p class="fz-reheat-text${reheatOpen ? ' show' : ''}" id="fz-reheat-${p.id}">${ei(p.recalentado)}</p>
+          <div class="fz-reheat-text${reheatOpen ? ' show' : ''}" id="fz-reheat-${p.id}">
+            <p><strong>${I18n.t('fzReheatNoMicro')}:</strong> ${ei(p.recalentado)}</p>
+            ${p.recalentadoMicro ? `<p><strong>${I18n.t('fzReheatMicro')}:</strong> ${ei(p.recalentadoMicro)}</p>` : ''}
+          </div>
           <div class="fz-card-footer">
             <span class="fz-price">${fmtY(p.precio)}</span>
             ${qty > 0 ? `

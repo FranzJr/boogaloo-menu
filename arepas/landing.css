@@ -1,0 +1,114 @@
+/* ============ Landing "Arepas a todo Japón" (/arepas/) ============
+   Se apoya en ../css/styles.css y ../envios/envios.css (mismo carrito y
+   mismo checkout que /envios). Todo lo propio de la landing usa el prefijo
+   "ln-" para no chocar con "fz-". */
+
+/* ---------- Hero ---------- */
+.ln-hero { padding: 28px 18px 36px; text-align: left; }
+.ln-hero-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.ln-hero-text .fz-eyebrow { display: inline-block; margin-bottom: 8px; }
+.ln-hero h2 {
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: var(--fz-ice-deep);
+}
+.ln-hero p { font-size: 1.02rem; margin: 0 0 20px; }
+.ln-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.ln-hero-ctas .primary-btn,
+.ln-hero-ctas .ghost-btn { display: inline-block; text-decoration: none; padding: 13px 26px; }
+.ln-hero .fz-trust-row { justify-content: flex-start; }
+
+.ln-hero-photo { position: relative; }
+.ln-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 14px 40px rgba(11, 61, 99, 0.22);
+}
+.ln-price-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: var(--co-red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 820px) {
+  .ln-hero { padding: 48px 28px 52px; }
+  .ln-hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
+  .ln-hero h2 { font-size: 2.7rem; }
+}
+
+/* ---------- Franja de datos ---------- */
+.ln-stats { background: var(--fz-ice-deep); color: #fff; padding: 18px; }
+.ln-stats-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  text-align: center;
+}
+.ln-stat strong { display: block; font-size: 1.35rem; line-height: 1.2; }
+.ln-stat span { display: block; font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+@media (min-width: 720px) {
+  .ln-stats-inner { grid-template-columns: repeat(4, 1fr); }
+  .ln-stat strong { font-size: 1.6rem; }
+}
+
+/* ---------- Cómo calentar ---------- */
+.ln-heat { max-width: 1040px; margin: 0 auto; padding: 44px 18px 8px; text-align: center; }
+.ln-heat h3 { font-size: 1.5rem; margin: 0 0 6px; color: var(--fz-ice-deep); }
+.ln-heat-grid { display: grid; gap: 14px; margin-top: 20px; text-align: left; }
+@media (min-width: 820px) { .ln-heat-grid { grid-template-columns: repeat(3, 1fr); } }
+.ln-heat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--fz-frost-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.ln-heat-card h4 { margin: 0 0 10px; font-size: 1.02rem; }
+.ln-heat-mode { border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.85rem; line-height: 1.5; }
+.ln-heat-mode:last-child { margin-bottom: 0; }
+.ln-heat-mode b { display: block; margin-bottom: 2px; font-size: 0.8rem; }
+.ln-heat-micro { background: #fff4d6; }
+.ln-heat-pan { background: var(--fz-ice); }
+.ln-heat-note { margin: 16px auto 0; max-width: 640px; font-size: 0.82rem; color: var(--ink-soft); }
+
+/* ---------- Llamada final ---------- */
+.ln-final {
+  background: linear-gradient(135deg, var(--co-red) 0%, #8f0b1c 100%);
+  color: #fff;
+  text-align: center;
+  padding: 44px 18px 52px;
+  margin-top: 36px;
+}
+.ln-final-inner { max-width: 640px; margin: 0 auto; }
+.ln-final h3 { font-size: 1.6rem; margin: 0 0 8px; }
+.ln-final p { margin: 0 0 22px; opacity: 0.92; }
+.ln-final .primary-btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--co-red);
+  padding: 14px 32px;
+  text-decoration: none;
+  font-weight: 700;
+}

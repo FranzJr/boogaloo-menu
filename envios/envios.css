@@ -462,3 +462,6 @@ body { padding-bottom: 90px; }
 @media (prefers-reduced-motion: reduce) {
   .fz-snow span { animation: none; display: none; }
 }
+
+.fz-reheat-text p { margin: 0 0 8px; }
+.fz-reheat-text p:last-child { margin-bottom: 0; }
