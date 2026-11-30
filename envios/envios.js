@@ -3,15 +3,13 @@
    (js/cart.js): usan su propia clave de localStorage porque son un
    producto distinto (packs para enviar, no consumo en el local).
 
-   El envío final de la solicitud NO llama todavía al backend (Apps
-   Script) — eso se conecta después (ver README de esta carpeta / pendiente
-   de pagos). Por ahora la solicitud se guarda en localStorage y se ofrece
-   un mailto: prellenado como puente hasta que exista esa acción. */
+   El pedido se envía al backend (acción crearPedidoEnvio de Apps Script),
+   que recalcula precios y total, lo guarda en la hoja "PedidosEnvio" y avisa
+   al correo interno. Lo comparten /envios y la landing /arepas. */
 
 const fmtY = (n) => '¥' + Math.round(Number(n) || 0).toLocaleString('ja-JP');
 
 const FZ_CART_KEY = 'boogaloo_envios_cart_v1';
-const FZ_ORDERS_KEY = 'boogaloo_envios_orders_v1';
 
 const FzCart = {
   items: {}, // { [productId]: cantidad }
@@ -71,7 +69,8 @@ FzCart.load();
 
 let fzReheatOpen = {}; // { [productId]: bool } — estado de los acordeones "Cómo recalentar"
 let fzCheckoutStep = 1; // 1 revisión, 2 datos de envío, 3 confirmación, 4 éxito
-let fzShippingData = { nombre: '', telefono: '', postal: '', prefectura: '', direccion: '', fecha: '', notas: '' };
+let fzShippingData = { nombre: '', telefono: '', email: '', postal: '', prefectura: '', direccion: '', fecha: '', notas: '' };
+let fzSending = false;
 let fzLastOrderId = '';
 
 function fzShippingFee() {
@@ -388,6 +387,7 @@ function renderCheckoutModal() {
       <div class="form-error" id="fz-shipping-error"></div>
       <div class="field"><label>${I18n.t('nameLabel')}</label><input type="text" id="fz-in-nombre" value="${fzShippingData.nombre}" /></div>
       <div class="field"><label>${I18n.t('fzPhoneLabel')}</label><input type="tel" id="fz-in-telefono" placeholder="${I18n.t('phonePlaceholder')}" value="${fzShippingData.telefono}" /></div>
+      <div class="field"><label>${I18n.t('emailOptionalLabel')}</label><input type="email" id="fz-in-email" autocomplete="email" value="${fzShippingData.email}" /></div>
       <div class="field"><label>${I18n.t('fzPostalLabel')}</label><input type="text" id="fz-in-postal" placeholder="123-4567" value="${fzShippingData.postal}" /></div>
       <div class="field">
         <label>${I18n.t('fzPrefectureLabel')}</label>
@@ -408,6 +408,7 @@ function renderCheckoutModal() {
       fzShippingData = {
         nombre: document.getElementById('fz-in-nombre').value.trim(),
         telefono: document.getElementById('fz-in-telefono').value.trim(),
+        email: document.getElementById('fz-in-email').value.trim(),
         postal: document.getElementById('fz-in-postal').value.trim(),
         prefectura: document.getElementById('fz-in-prefectura').value,
         direccion: document.getElementById('fz-in-direccion').value.trim(),
@@ -417,6 +418,11 @@ function renderCheckoutModal() {
       const errBox = document.getElementById('fz-shipping-error');
       if (!fzShippingData.nombre || !fzShippingData.telefono || !fzShippingData.prefectura || !fzShippingData.direccion) {
         errBox.textContent = I18n.t('fzRequiredFieldsError');
+        errBox.classList.add('show');
+        return;
+      }
+      if (fzShippingData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fzShippingData.email)) {
+        errBox.textContent = I18n.t('fzEmailInvalidError');
         errBox.classList.add('show');
         return;
       }
@@ -442,6 +448,7 @@ function renderCheckoutModal() {
         <strong>${I18n.t('fzPaymentNoticeTitle')}</strong>
         ${I18n.t('fzPaymentNoticeText')}
       </div>
+      <div class="form-error" id="fz-send-error"></div>
       <button class="primary-btn" id="fz-step3-send" type="button" style="width:100%; margin-bottom:8px;">${I18n.t('fzSendRequestBtn')}</button>
       <button class="ghost-btn" id="fz-step3-back" type="button" style="width:100%;">${I18n.t('backBtn')}</button>
     `;
@@ -456,7 +463,6 @@ function renderCheckoutModal() {
     <h2 style="text-align:center;">${I18n.t('fzOrderConfirmedTitle')}</h2>
     <p class="subt" style="text-align:center;">${I18n.t('fzOrderConfirmedText')}</p>
     <p class="subt" style="text-align:center;">${I18n.t('fzOrderNumberLabel')}: <strong>${fzLastOrderId}</strong></p>
-    <a class="ghost-btn" id="fz-email-fallback" style="display:block; width:100%; margin-bottom:8px; text-decoration:none; text-align:center;" href="${fzMailtoLink()}">${I18n.t('fzEmailFallbackBtn')}</a>
     <button class="primary-btn" id="fz-back-to-shop" type="button" style="width:100%;">${I18n.t('fzBackToShop')}</button>
   `;
   document.getElementById('fz-back-to-shop').addEventListener('click', closeCheckoutModal);
@@ -469,60 +475,41 @@ function fzTodayStr() {
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
-function fzMailtoLink() {
-  const items = FzCart.detailedItems();
-  const subtotal = FzCart.subtotal();
-  const shipping = fzShippingFee();
-  const lines = [
-    `${I18n.t('fzOrderNumberLabel')}: ${fzLastOrderId}`,
-    '',
-    ...items.map((i) => `${i.cantidad} x ${i.nombre} — ${fmtY(i.subtotal)}`),
-    '',
-    `${I18n.t('fzSubtotalLabel')}: ${fmtY(subtotal)}`,
-    `${I18n.t('fzShippingLabel')}: ${shipping === 0 ? I18n.t('fzShippingFree') : fmtY(shipping)}`,
-    `${I18n.t('fzTotalLabel')}: ${fmtY(subtotal + shipping)}`,
-    '',
-    `${fzShippingData.nombre} · ${fzShippingData.telefono}`,
-    `〒${fzShippingData.postal} ${fzShippingData.prefectura} ${fzShippingData.direccion}`,
-    fzShippingData.fecha ? `${I18n.t('fzDateLabel')}: ${fzShippingData.fecha}` : '',
-    fzShippingData.notas ? `${I18n.t('fzNotesLabel')}: ${fzShippingData.notas}` : '',
-  ].filter(Boolean);
-  const subject = encodeURIComponent('Boogaloo — ' + I18n.t('fzOrderNumberLabel') + ' ' + fzLastOrderId);
-  const bodyText = encodeURIComponent(lines.join('\n'));
-  return `mailto:${ENVIOS_CONFIG.contactEmail}?subject=${subject}&body=${bodyText}`;
-}
-
-// TODO(backend): cuando exista una acción de Apps Script para pedidos de
-// envío (ej. apiCall('crearPedidoEnvio', payload)), reemplaza el guardado
-// en localStorage + mailto de abajo por esa llamada real.
-function submitFzOrder() {
-  fzLastOrderId = 'BGL-' + Date.now().toString(36).toUpperCase();
-  const order = {
-    id: fzLastOrderId,
-    fecha: new Date().toISOString(),
-    items: FzCart.detailedItems(),
-    subtotal: FzCart.subtotal(),
-    envio: fzShippingFee(),
-    total: fzTotal(),
-    envioA: { ...fzShippingData },
-  };
-  let orders = [];
-  try {
-    orders = JSON.parse(localStorage.getItem(FZ_ORDERS_KEY) || '[]');
-  } catch (e) {
-    orders = [];
+async function submitFzOrder() {
+  if (fzSending) return;
+  const btn = document.getElementById('fz-step3-send');
+  const errBox = document.getElementById('fz-send-error');
+  fzSending = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = I18n.t('fzSendingBtn');
   }
-  orders.push(order);
-  localStorage.setItem(FZ_ORDERS_KEY, JSON.stringify(orders));
-  if (window.Track) Track.event('envio_pedido');
-
-  FzCart.clear();
-  updateFzMascot();
-  updateFzBoxBar();
-  renderCatalog();
-
-  fzCheckoutStep = 4;
-  renderCheckoutModal();
+  if (errBox) errBox.classList.remove('show');
+  try {
+    const res = await apiCall('crearPedidoEnvio', {
+      items: FzCart.detailedItems().map((i) => ({ id: i.id, cantidad: i.cantidad })),
+      envioA: { ...fzShippingData },
+    });
+    fzLastOrderId = res.envioId;
+    if (window.Track) Track.event('envio_pedido');
+    FzCart.clear();
+    updateFzMascot();
+    updateFzBoxBar();
+    renderCatalog();
+    fzCheckoutStep = 4;
+    renderCheckoutModal();
+  } catch (err) {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = I18n.t('fzSendRequestBtn');
+    }
+    if (errBox) {
+      errBox.textContent = (err && err.message) || I18n.t('fzSendError');
+      errBox.classList.add('show');
+    }
+  } finally {
+    fzSending = false;
+  }
 }
 
 // ---------------- FAQ ----------------

@@ -15,8 +15,6 @@ const ENVIOS_CONFIG = {
   // Tarifa plana de envío congelado (caja térmica + transportadora) cuando
   // el pedido no alcanza el envío gratis.
   shippingFee: 1280,
-  // TODO: reemplaza por el correo real del negocio antes de publicar.
-  contactEmail: 'pedidos@boogaloo.jp',
   // TODO(pago): pega aquí tus Stripe Payment Links (panel de Stripe >
   // Products > "+ Create payment link", uno por producto, con cantidad
   // ajustable activada). Mientras el valor esté vacío, ese producto no
@@ -28,7 +26,7 @@ const ENVIOS_CONFIG = {
   },
 };
 
-const ENVIOS_PRODUCTS = [
+const ENVIOS_CATALOGO_COMPLETO = [
   {
     id: 'arepa-tela',
     // Sin foto de producto todavía (ver nota en envios.js): se muestra con
@@ -112,6 +110,9 @@ const ENVIOS_PRODUCTS = [
   },
   {
     id: 'patacon-pernil',
+    // OCULTO hasta confirmar precio, peso, porciones y foto reales: cambia a
+    // true (o borra la línea) para mostrarlo en /envios y en /arepas.
+    activo: false,
     // Inspirado en el patacón de cerdo con aguacate y plátano maduro.
     // Sin foto propia todavía: se muestra con la ilustración del oso
     // cocinando. TODO: reemplazar por una foto real del producto.
@@ -150,6 +151,8 @@ const ENVIOS_PRODUCTS = [
     ),
   },
 ];
+
+const ENVIOS_PRODUCTS = ENVIOS_CATALOGO_COMPLETO.filter((p) => p.activo !== false);
 
 const ENVIOS_INDEX = ENVIOS_PRODUCTS.reduce((idx, p) => {
   idx[p.id] = p;

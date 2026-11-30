@@ -44,10 +44,16 @@ const LN = {
     'Escolha a forma mais cômoda: o sabor é o mesmo.'
   ),
   heatNote: L(
-    'Con la sartén o el horno la superficie queda más crujiente; con el microondas es lo más rápido. El pernil debe quedar bien caliente por dentro antes de servir. Los tiempos son una guía: ajusta según tu horno o microondas.',
-    'A pan or oven gives a crispier surface; the microwave is fastest. The pork must be piping hot inside before serving. Times are a guide: adjust to your oven or microwave.',
-    'フライパンやオーブンなら表面がカリッと、電子レンジなら最も手早く仕上がります。豚肉は中までしっかり温めてからお召し上がりください。時間は目安です。お使いのオーブンや電子レンジに合わせて調整してください。',
-    'Na frigideira ou no forno a superfície fica mais crocante; o micro-ondas é o mais rápido. O pernil deve ficar bem quente por dentro antes de servir. Os tempos são um guia: ajuste ao seu forno ou micro-ondas.'
+    'Con la sartén o el horno la superficie queda más crujiente; con el microondas es lo más rápido. Los tiempos son una guía: ajusta según tu horno o microondas.',
+    'A pan or oven gives a crispier surface; the microwave is fastest. Times are a guide: adjust to your oven or microwave.',
+    'フライパンやオーブンなら表面がカリッと、電子レンジなら最も手早く仕上がります。時間は目安です。お使いのオーブンや電子レンジに合わせて調整してください。',
+    'Na frigideira ou no forno a superfície fica mais crocante; o micro-ondas é o mais rápido. Os tempos são um guia: ajuste ao seu forno ou micro-ondas.'
+  ),
+  heatPork: L(
+    ' El pernil debe quedar bien caliente por dentro antes de servir.',
+    ' The pork must be piping hot inside before serving.',
+    '豚肉は中までしっかり温めてからお召し上がりください。',
+    ' O pernil deve ficar bem quente por dentro antes de servir.'
   ),
   finalTitle: L(
     'Tu próxima arepa está a un pedido de distancia',
@@ -93,7 +99,7 @@ function renderLanding() {
 
   set('ln-heat-title', ei(LN.heatTitle));
   set('ln-heat-subtitle', ei(LN.heatSubtitle));
-  set('ln-heat-note', ei(LN.heatNote));
+  set('ln-heat-note', ei(LN.heatNote) + (ENVIOS_INDEX['patacon-pernil'] ? ei(LN.heatPork) : ''));
   document.getElementById('ln-heat-grid').innerHTML = ENVIOS_PRODUCTS.map((p) => `
     <article class="ln-heat-card">
       <h4>${ei(p.nombre)}</h4>
