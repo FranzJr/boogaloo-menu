@@ -39,7 +39,8 @@
   }
 
   const path = location.pathname.toLowerCase();
-  const pagina = path.indexOf('/envios') !== -1 ? 'envios'
+  const pagina = path.indexOf('/envios') !== -1 || path.indexOf('/arepas') !== -1 ? 'envios'
+    : path.indexOf('/navidad') !== -1 ? 'navidad'
     : /\/links/.test(path) ? 'links'
     : /trabajos/.test(path) ? 'trabajos'
     : /about/.test(path) ? 'historia'

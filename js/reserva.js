@@ -302,6 +302,30 @@ apiCall('configTurnos', {})
     // usa el valor por defecto si el backend no está desplegado todavía
   });
 
+// Prellenado desde la landing de Navidad (/navidad/): ?personas=2&items=sku:cant,...&nota=...
+// Solo se aceptan platos que existen en el menú y cantidades razonables; el precio lo calcula el servidor.
+(function prefillFromUrl() {
+  let params;
+  try {
+    params = new URLSearchParams(location.search);
+  } catch (e) {
+    return;
+  }
+  const personas = parseInt(params.get('personas'), 10);
+  if (personas >= 1 && personas <= 50) document.getElementById('rs-personas').value = personas;
+  (params.get('items') || '').split(',').slice(0, 30).forEach((par) => {
+    const [sku, cant] = par.split(':');
+    const qty = parseInt(cant, 10);
+    if (MENU_INDEX[sku] && qty >= 1 && qty <= 20) reservaItems[sku] = qty;
+  });
+  if (Object.keys(reservaItems).length) {
+    const det = document.getElementById('rs-menu-title');
+    if (det && det.parentElement) det.parentElement.open = true;
+  }
+  const nota = (params.get('nota') || '').trim().slice(0, 200);
+  if (nota) document.getElementById('rs-notas').value = nota;
+})();
+
 applyStaticI18n();
 renderIdentityPanel();
 renderMenuPicker();

@@ -1,0 +1,239 @@
+/* ============ Landing "Navidad con amor" (/navidad/) ============
+   Se apoya en ../css/styles.css (cabecera, botones, variables). Todo lo
+   propio vive bajo el prefijo "nv-". Paleta: rojo Boogaloo, verde pino y oro. */
+
+:root {
+  --nv-red: #ce1126;
+  --nv-red-deep: #8f0b1c;
+  --nv-pine: #0f4d3a;
+  --nv-gold: #ffcd00;
+  --nv-cream: #fff8ec;
+}
+
+/* ---------- Botones ---------- */
+.nv-btn-gold,
+.nv-btn-ghost,
+.nv-btn-red {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  padding: 13px 26px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+}
+.nv-btn-gold { background: var(--nv-gold); color: #3a2a00; }
+.nv-btn-gold:hover { filter: brightness(1.05); }
+.nv-btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.75); }
+.nv-btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.nv-btn-red { background: var(--nv-red); color: #fff; padding: 11px 18px; font-size: 0.88rem; }
+.nv-btn-red:hover { background: var(--nv-red-deep); }
+.nv-btn-gold:focus-visible, .nv-btn-ghost:focus-visible, .nv-btn-red:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--nv-pine);
+}
+
+/* ---------- Hero ---------- */
+.nv-header .header-inner { max-width: 1080px; }
+.nv-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(255, 205, 0, 0.25), transparent 45%),
+    linear-gradient(160deg, var(--nv-red) 0%, var(--nv-red-deep) 70%, #5e0713 100%);
+  padding: 34px 18px 44px;
+}
+.nv-snow, .nv-hearts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.nv-snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  animation: nv-fall linear infinite;
+}
+@keyframes nv-fall { to { transform: translateY(620px); opacity: 0; } }
+.nv-hearts span {
+  position: absolute;
+  bottom: -30px;
+  color: rgba(255, 255, 255, 0.35);
+  animation: nv-rise ease-in infinite;
+}
+@keyframes nv-rise { to { transform: translateY(-560px) rotate(14deg); opacity: 0; } }
+
+.nv-hero-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+.nv-eyebrow {
+  display: inline-block;
+  background: var(--nv-gold);
+  color: #3a2a00;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.nv-hero h2 {
+  font-size: 2.1rem;
+  line-height: 1.12;
+  margin: 0 0 12px;
+  color: #fff;
+}
+.nv-hero p { font-size: 1.02rem; line-height: 1.55; margin: 0 0 20px; color: rgba(255, 255, 255, 0.94); }
+.nv-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.nv-countdown {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.nv-hero-photo { position: relative; text-align: center; }
+.nv-hero-photo img {
+  width: min(78%, 360px);
+  height: auto;
+  border-radius: 28px;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35));
+}
+.nv-hero-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: #fff;
+  color: var(--nv-red);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 820px) {
+  .nv-hero { padding: 54px 28px 64px; }
+  .nv-hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 40px; }
+  .nv-hero h2 { font-size: 3rem; }
+}
+
+/* ---------- Tres razones ---------- */
+.nv-notes { background: var(--nv-pine); color: #fff; padding: 20px 18px; }
+.nv-notes-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+.nv-note { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; opacity: 0.96; }
+.nv-note strong { font-size: 1.02rem; }
+.nv-note-icon { font-size: 1.5rem; }
+@media (min-width: 720px) { .nv-notes-inner { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Combos ---------- */
+.nv-combos { max-width: 1080px; margin: 0 auto; padding: 44px 18px 8px; text-align: center; }
+.nv-combos h3 { font-size: 1.6rem; margin: 0 0 6px; color: var(--nv-red); }
+.nv-combo-grid { display: grid; gap: 18px; margin-top: 22px; text-align: left; }
+@media (min-width: 900px) { .nv-combo-grid { grid-template-columns: repeat(3, 1fr); } }
+.nv-combo {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.nv-combo:first-child { border-color: var(--nv-red); }
+.nv-combo-photo { position: relative; }
+.nv-combo-photo img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.nv-combo-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--nv-red);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.nv-combo-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.nv-combo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.nv-combo-head h4 { margin: 0; font-size: 1.2rem; }
+.nv-combo-people { font-size: 0.78rem; font-weight: 700; color: var(--nv-pine); background: #e3f1ea; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.nv-combo-desc { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
+.nv-combo-list { margin: 0; padding: 0; list-style: none; font-size: 0.85rem; display: grid; gap: 3px; }
+.nv-combo-list li { padding-left: 2px; }
+.nv-combo-foot { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.nv-combo-price strong { display: block; font-size: 1.4rem; color: var(--nv-red); line-height: 1.1; }
+.nv-combo-price span { font-size: 0.72rem; color: var(--ink-soft); }
+.nv-fineprint { max-width: 640px; margin: 20px auto 0; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.5; }
+
+/* ---------- Tarjeta de amor ---------- */
+.nv-card-sec { padding: 44px 18px 8px; }
+.nv-card-inner {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--nv-cream);
+  border: 2px dashed var(--nv-red);
+  border-radius: 24px;
+  padding: 28px 20px;
+}
+.nv-card-inner h3 { margin: 0 0 8px; font-size: 1.4rem; color: var(--nv-red); }
+.nv-card-inner > p { margin: 0 0 18px; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.55; }
+.nv-card-form { display: grid; gap: 10px; text-align: left; }
+.nv-card-label { font-weight: 700; font-size: 0.85rem; }
+.nv-card-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+.nv-card-preview {
+  background: #fff;
+  border-radius: 14px;
+  border-left: 5px solid var(--nv-red);
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  box-shadow: var(--shadow);
+}
+.nv-card-form .nv-btn-gold { justify-self: center; margin-top: 4px; }
+.nv-card-status { min-height: 1.2em; text-align: center; font-size: 0.85rem; color: var(--nv-pine); margin: 0; font-weight: 600; }
+
+/* ---------- Llamada final ---------- */
+.nv-final {
+  background: linear-gradient(135deg, var(--nv-pine) 0%, #0a3326 100%);
+  color: #fff;
+  text-align: center;
+  padding: 46px 18px 54px;
+  margin-top: 44px;
+}
+.nv-final-inner { max-width: 640px; margin: 0 auto; }
+.nv-final h3 { font-size: 1.6rem; margin: 0 0 8px; }
+.nv-final p { margin: 0 0 22px; opacity: 0.92; }
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nv-snow span, .nv-hearts span { animation: none; display: none; }
+}
