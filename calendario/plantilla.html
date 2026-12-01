@@ -192,6 +192,7 @@ const Q = new URLSearchParams(location.search);
 const hoy = new Date();
 const mesQ = Q.get('mes') || `${hoy.getFullYear()}-${String(hoy.getMonth()+2>12?1:hoy.getMonth()+2).padStart(2,'0')}`;
 const LANG = Q.get('lang') || 'ja';
+document.documentElement.lang = LANG; // para lectores de pantalla y traductores
 if (Q.get('render')) document.body.classList.add('render');
 document.body.classList.add(LANG);
 

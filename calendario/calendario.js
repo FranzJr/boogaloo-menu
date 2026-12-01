@@ -10,7 +10,9 @@
    si todavía no existe, el último publicado. */
 
 const CL_L = (es, en, ja, pt) => ({ es, en, ja, pt });
-const clT = (f) => f[(window.I18n && I18n.lang) || 'es'] || f.es;
+// OJO: I18n es un `const` global (no cuelga de window), por eso se usa typeof.
+const clLangNow = () => (typeof I18n !== 'undefined' && I18n.lang) || 'es';
+const clT = (f) => f[clLangNow()] || f.es;
 
 const CL = {
   pageSubtitle: CL_L('Calendario', 'Calendar', '営業日カレンダー', 'Calendário'),
@@ -37,14 +39,14 @@ const CL_MESES = {
 };
 function clMonthLabel(ym) {
   const [y, m] = ym.split('-').map(Number);
-  const lang = (window.I18n && I18n.lang) || 'es';
+  const lang = clLangNow();
   if (lang === 'ja') return `${y}年${m}月`;
   return `${CL_MESES[lang][m - 1]} ${y}`;
 }
 
 // La plantilla solo existe en japonés y español: inglés y portugués se muestran en español.
 function clDefaultLang() {
-  return window.I18n && I18n.lang === 'ja' ? 'ja' : 'es';
+  return clLangNow() === 'ja' ? 'ja' : 'es';
 }
 
 let clMonths = []; // ['2026-12', ...] con archivo publicado
@@ -163,7 +165,7 @@ function clApplyStaticI18n() {
     document.getElementById('cl-stage').style.display = 'none';
     document.getElementById('cl-note').style.display = 'none';
   }
-  document.documentElement.lang = (window.I18n && I18n.lang) || 'es';
+  document.documentElement.lang = clLangNow();
   document.getElementById('cl-page-subtitle').textContent = clT(CL.pageSubtitle);
   document.getElementById('cl-footer-text').textContent = I18n.t('footerText');
   document.getElementById('cl-footer-menu-link').textContent = I18n.t('backToMenuBtn');
