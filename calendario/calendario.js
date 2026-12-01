@@ -1,4 +1,4 @@
-/* Página pública /calendario/.
+/* Página /calendario/ — solo para administradores.
    Muestra la plantilla mensual (plantilla.html, 1080×1440, la misma que se
    publica en Instagram) escalada al ancho de la pantalla, con selector de mes
    e idioma (日本語 / Español). La plantilla se usa con ?render=1 para ocultar su
@@ -20,6 +20,12 @@ const CL = {
     'Dates and hours may change on special days. Planning a visit? Book your table.',
     '特別な日は営業日・営業時間が変わることがあります。ご来店前にご予約もできます。',
     'Datas e horários podem mudar em dias especiais. Quer vir? Reserve sua mesa.'
+  ),
+  denied: CL_L(
+    'Esta sección es solo para administradores. Inicia sesión como admin para verla.',
+    'This section is for admins only. Sign in as an admin to view it.',
+    'このページは管理者専用です。管理者としてログインしてください。',
+    'Esta seção é só para administradores. Entre como admin para vê-la.'
   ),
   reserve: CL_L('Reservar mesa', 'Book a table', '席を予約する', 'Reservar mesa'),
 };
@@ -149,6 +155,14 @@ function clRenderControls() {
 
 function clApplyStaticI18n() {
   if (typeof applyLayoutI18n === 'function') applyLayoutI18n();
+  if (!CL_ADMIN) {
+    const d = document.getElementById('cl-denied');
+    d.textContent = clT(CL.denied);
+    d.style.display = '';
+    document.getElementById('cl-controls').style.display = 'none';
+    document.getElementById('cl-stage').style.display = 'none';
+    document.getElementById('cl-note').style.display = 'none';
+  }
   document.documentElement.lang = (window.I18n && I18n.lang) || 'es';
   document.getElementById('cl-page-subtitle').textContent = clT(CL.pageSubtitle);
   document.getElementById('cl-footer-text').textContent = I18n.t('footerText');
@@ -161,11 +175,20 @@ function clApplyStaticI18n() {
 function onLangChange() {
   if (!clLangChosen) clLang = clDefaultLang();
   clApplyStaticI18n();
+  if (!CL_ADMIN) return;
   clRenderControls();
   clLoadFrame();
 }
 
 // ---------------- Init ----------------
+
+// Acceso: solo con sesión de admin en este navegador (igual que el resto de secciones de staff).
+// Es una barrera de interfaz: el sitio es estático, así que no sustituye a un control en servidor.
+function clEsAdmin() {
+  const who = typeof detectStaffIdentity === 'function' ? detectStaffIdentity() : null;
+  return !!(who && who.esAdmin);
+}
+const CL_ADMIN = clEsAdmin();
 
 clRenderHeader();
 clRenderFooter();
@@ -186,11 +209,12 @@ document.getElementById('cl-langs').addEventListener('click', (e) => {
   clRenderControls();
   clLoadFrame();
 });
-window.addEventListener('resize', clFit);
-clFit();
-
-clDiscoverMonths().then(() => {
-  clRenderControls();
-  clLoadFrame();
+if (CL_ADMIN) {
+  window.addEventListener('resize', clFit);
   clFit();
-});
+  clDiscoverMonths().then(() => {
+    clRenderControls();
+    clLoadFrame();
+    clFit();
+  });
+}

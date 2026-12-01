@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -15,8 +16,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Calendario — Boogaloo" />
 <meta property="og:description" content="Días y horarios de atención de Boogaloo, Nagoya. / 営業日カレンダー" />
-<meta property="og:url" content="https://boogaloo.cafe/calendario/" />
-<link rel="canonical" href="https://boogaloo.cafe/calendario/" />
 <script src="../js/theme.js"></script>
 <link rel="icon" href="../favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
@@ -53,7 +52,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div id="cl-header-mount"></div>
 
   <main class="cl-wrap">
-    <div class="cl-controls">
+    <p class="cl-note" id="cl-denied" style="display:none;"></p>
+    <div class="cl-controls" id="cl-controls">
       <div class="cl-months" id="cl-months" role="group"></div>
       <div class="cl-langs" id="cl-langs" role="group"></div>
     </div>
