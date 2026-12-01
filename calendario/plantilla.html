@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Calendario Boogaloo</title>
+<style>
+@font-face{font-family:Baloo;src:url(assets/Baloo2-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:ZenMaru;src:url(assets/ZenMaruGothic-Bold.woff2) format('woff2')}
+:root{
+  --naranja:#F6A431; --naranja2:#FBB84A; --azul:#17689B; --rojo:#D9483B; --cafe:#3F2223;
+  --crema:#FFF1D6; --cerrado:#E5CFA9; --verde:#3C8B3A; --cab-cerrado:#17689B; --cab-abierto:#3C8B3A;
+  --estrella:#F7B21E; --estrella2:#E8541E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:ZenMaru,Baloo,sans-serif;color:var(--cafe);display:flex;gap:24px;padding:24px;align-items:flex-start}
+body.render{padding:0;background:none}
+body.render #panel{display:none}
+
+#lienzo{position:relative;width:1080px;height:1440px;overflow:hidden;flex:none;
+  background:radial-gradient(circle at 30% 18%,var(--naranja2) 0,var(--naranja) 55%,#EE9426 100%)}
+.abs{position:absolute}
+.contorno{paint-order:stroke fill;-webkit-text-stroke:10px #fff}
+.contorno-f{paint-order:stroke fill;-webkit-text-stroke:7px #fff}
+
+/* fondo */
+.circulo{position:absolute;border-radius:50%;border:26px solid rgba(255,255,255,.07)}
+#banda{position:absolute;left:0;top:1262px;width:1080px;height:178px}
+
+/* encabezado */
+#logo{left:34px;top:22px;width:440px}
+#kicker{left:78px;top:228px;font:58px/1 ZenMaru;color:var(--azul);transform:rotate(-4deg);letter-spacing:2px}
+body.es #kicker{font-family:Baloo;font-size:56px;letter-spacing:1px}
+#cinta{left:30px;top:282px;width:600px;height:160px;transform:rotate(-3deg)}
+#cinta svg{position:absolute;inset:0}
+#titulo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 30px 6px 60px;white-space:nowrap}
+#titulo .t{font:56px/1 ZenMaru;color:var(--cafe)}
+body.es #titulo .t{font:66px/1 Baloo;letter-spacing:1px;margin-top:10px}
+#titulo .a{font:80px/1 Baloo;color:var(--rojo);margin-top:10px}
+
+#oso{left:668px;top:-6px;height:500px}
+#letrero{left:636px;top:318px;width:428px;height:150px;transform:rotate(-2deg);border-radius:12px;
+  background:repeating-linear-gradient(176deg,rgba(120,70,20,.10) 0 3px,transparent 3px 19px),linear-gradient(#EDBB78,#D99A4E);
+  border:5px solid #8A5A2B;box-shadow:0 6px 0 #7A4B22, 0 10px 18px rgba(0,0,0,.25);
+  display:flex;flex-direction:column;justify-content:center;padding:6px 96px 6px 22px}
+#letrero div{font:30px/1.2 ZenMaru;white-space:nowrap}
+body.es #letrero div{font:36px/1.08 Baloo}
+#letrero .l1{color:var(--azul)} #letrero .l3{color:var(--rojo)}
+#taza{position:absolute;right:8px;top:34px;width:86px}
+
+/* calendario */
+#cal{left:28px;top:476px;width:1024px;height:762px;background:var(--crema);border:6px solid var(--cafe);border-radius:28px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:62px repeat(6,1fr);box-shadow:0 8px 0 rgba(63,34,35,.35)}
+.cab{display:flex;align-items:center;justify-content:center;color:#fff;font:30px/1 ZenMaru;border-right:2px solid rgba(255,255,255,.35)}
+body.es .cab{font:24px/1 Baloo;letter-spacing:.5px}
+.cab.c{background:var(--cab-cerrado)} .cab.o{background:var(--cab-abierto)}
+.dia{position:relative;border-right:2px solid #6B4A3A;border-top:2px solid #6B4A3A;background:var(--crema)}
+.dia:nth-child(7n){border-right:0}
+.dia.gris{background:var(--cerrado)}
+.dia .n{position:absolute;left:12px;top:4px;font:50px/1 Baloo;color:var(--cafe);paint-order:stroke fill;-webkit-text-stroke:8px #fff;z-index:3}
+.dia .ico{position:absolute;right:12px;bottom:10px;width:58px;height:58px;z-index:3}
+.dia .estrella{position:absolute;right:-6px;top:4px;width:118px;height:108px;z-index:1}
+.dia .evtxt{position:absolute;right:2px;bottom:14px;z-index:4;font:27px/1 ZenMaru;color:var(--azul);transform:rotate(-12deg);
+  paint-order:stroke fill;-webkit-text-stroke:7px #fff;white-space:nowrap}
+body.es .dia .evtxt{font:30px/1 Baloo}
+.dia .sticker{position:absolute;left:4px;right:-2px;bottom:6px;z-index:4;text-align:center;transform:rotate(-8deg);
+  font:30px/.95 Baloo;color:var(--rojo);paint-order:stroke fill;-webkit-text-stroke:8px #fff}
+.dia .sticker small{display:block;font-size:22px;color:var(--verde)}
+.dia.sticker-on .ico{width:42px;height:42px;right:8px;top:8px;bottom:auto}
+#panel .dia{cursor:pointer}
+.edit .dia:hover{outline:4px dashed var(--azul);outline-offset:-6px}
+#cerrado-cel{position:absolute;display:flex;align-items:center;justify-content:center;gap:6px;z-index:5;font:38px/1 Baloo;color:var(--rojo)}
+#cerrado-cel span{font:22px/1 ZenMaru;color:var(--cafe);margin-top:8px}
+body.es #cerrado-cel span{display:none}
+
+/* pie */
+#horario{left:24px;top:1250px;width:600px;height:128px;transform:rotate(-1deg)}
+#horario .papel{position:absolute;inset:0;background:#FFF3DD;border:4px solid #E9A040;border-radius:18px 10px 22px 12px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+#abierto{position:absolute;left:18px;top:-30px;font:46px/1 Baloo;color:var(--verde);display:flex;align-items:baseline;gap:4px;paint-order:stroke fill;-webkit-text-stroke:9px #FFF3DD}
+#abierto small{font:24px/1 ZenMaru;color:var(--verde)}
+body.es #abierto small{display:none}
+#reloj{position:absolute;left:300px;top:-40px;width:62px}
+body.es #reloj{left:250px}
+#horas{position:absolute;left:24px;right:20px;top:34px;display:flex}
+#horas .col{flex:1;padding:0 14px}
+#horas .col+.col{border-left:3px solid var(--rojo)}
+#horas .k{font:22px/1.2 ZenMaru;color:var(--rojo)}
+body.es #horas .k{font:24px/1.1 Baloo}
+#horas .v{font:38px/1.1 Baloo;color:var(--cafe)}
+#cerrado-pie{left:40px;top:1388px;display:flex;align-items:center;gap:14px}
+#cerrado-pie b{font:42px/1 Baloo;color:var(--rojo);display:flex;align-items:center;gap:8px;paint-order:stroke fill;-webkit-text-stroke:8px #fff}
+#cerrado-pie span{font:28px/1 ZenMaru;color:#FBD38A}
+body.es #cerrado-pie span{font:30px/1 Baloo}
+#dir{left:716px;top:1320px;font:27px/1.2 Baloo;color:#fff}
+#pin{left:652px;top:1324px;width:52px}
+#sello{left:868px;top:1140px;width:190px;transform:rotate(-10deg)}
+#acento{left:690px;top:1290px;width:120px;height:20px;background:#E8541E;border-radius:6px 14px 4px 12px;transform:rotate(-2deg)}
+.deco{position:absolute;pointer-events:none}
+
+/* panel de edición */
+#panel{width:360px;color:#eee;font:15px/1.45 -apple-system,sans-serif;position:sticky;top:24px}
+#panel h2{font-size:18px;margin-bottom:8px}
+#panel label{display:block;margin:10px 0 4px;color:#aaa}
+#panel input,#panel select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #555;background:#333;color:#eee}
+#panel textarea{width:100%;height:200px;font:13px/1.4 ui-monospace,Menlo,monospace;background:#111;color:#9f9;border:1px solid #555;border-radius:6px;padding:8px}
+#panel button{font:inherit;padding:7px 12px;border-radius:6px;border:0;background:var(--naranja);color:#111;cursor:pointer;margin-top:6px}
+#panel code{background:#333;padding:1px 5px;border-radius:4px}
+#panel .zoom{transform-origin:0 0}
+</style>
+</head>
+<body>
+<div id="lienzo">
+  <div class="circulo" style="left:560px;top:-180px;width:640px;height:640px"></div>
+  <div class="circulo" style="left:-260px;top:120px;width:520px;height:520px"></div>
+  <div id="deco-fondo"></div>
+
+  <svg id="banda" viewBox="0 0 1080 178" preserveAspectRatio="none">
+    <path d="M0 26 C120 6 200 40 320 22 S520 0 640 18 S860 44 1080 14 L1080 178 L0 178Z" fill="#3F2223"/>
+  </svg>
+
+  <img id="logo" class="abs" src="assets/logo.png" alt="">
+  <div id="kicker" class="abs contorno"></div>
+  <div id="cinta" class="abs">
+    <svg viewBox="0 0 600 160" preserveAspectRatio="none">
+      <path d="M8 22 L592 8 L560 82 L596 150 L14 156 L46 86Z" fill="#FCE7BE" stroke="#3F2223" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M40 34 L562 22" stroke="#E9B86A" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <path d="M44 140 L566 136" stroke="#E9B86A" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+    </svg>
+    <div id="titulo"><span class="t" id="mes-txt"></span><span class="a" id="anio-txt"></span></div>
+  </div>
+
+  <img id="oso" class="abs" src="assets/oso_saludando.png" alt="">
+  <div id="letrero" class="abs">
+    <div class="l1" id="lema1"></div><div class="l2" id="lema2"></div><div class="l3" id="lema3"></div>
+    <svg id="taza" viewBox="0 0 110 90">
+      <path d="M40 8 q-6 10 0 18 M56 4 q-6 12 0 22 M72 8 q-6 10 0 18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="55" cy="80" rx="48" ry="8" fill="#F5E4C8" stroke="#3F2223" stroke-width="3"/>
+      <path d="M18 36 h70 q0 40 -35 42 q-35 -2 -35 -42z" fill="#FFF6E6" stroke="#3F2223" stroke-width="3.5"/>
+      <ellipse cx="53" cy="36" rx="35" ry="6" fill="#8B4A22" stroke="#3F2223" stroke-width="3"/>
+      <path d="M87 44 q18 0 14 14 q-4 12 -20 10" fill="none" stroke="#3F2223" stroke-width="4"/>
+    </svg>
+  </div>
+
+  <div id="cal" class="abs"></div>
+  <div id="deco-cal"></div>
+
+  <div id="horario" class="abs">
+    <div class="papel"></div>
+    <div id="abierto"><svg width="40" height="40" viewBox="0 0 60 60"><use href="#check"/></svg><span id="abierto-txt"></span><small>/営業中</small></div>
+    <svg id="reloj" viewBox="0 0 66 66"><circle cx="33" cy="33" r="29" fill="#FCE7BE" stroke="#17689B" stroke-width="6"/><circle cx="33" cy="33" r="22" fill="#fff"/><path d="M33 16 V33 H45" stroke="#3F2223" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <div id="horas"></div>
+  </div>
+  <div id="cerrado-pie" class="abs"><b><svg width="38" height="38" viewBox="0 0 60 60"><use href="#cruz"/></svg>Cerrado</b><span id="cerrado-txt"></span></div>
+
+  <div id="acento" class="abs"></div>
+  <svg id="pin" class="abs" viewBox="0 0 52 70"><path d="M26 66 C8 42 4 32 4 24 a22 22 0 0 1 44 0 c0 8 -4 18 -22 42z" fill="#D9483B" stroke="#fff" stroke-width="3"/><circle cx="26" cy="24" r="9" fill="#fff"/></svg>
+  <div id="dir" class="abs"></div>
+
+  <svg id="sello" class="abs" viewBox="0 0 200 200">
+    <defs><path id="arcoA" d="M30 100 a70 70 0 0 1 140 0"/><path id="arcoB" d="M24 100 a76 76 0 0 0 152 0"/></defs>
+    <circle cx="100" cy="100" r="94" fill="#F7D46A" stroke="#17689B" stroke-width="6"/>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="#17689B" stroke-width="3" stroke-dasharray="3 6"/>
+    <circle cx="100" cy="100" r="50" fill="#FCE7BE" stroke="#17689B" stroke-width="4"/>
+    <clipPath id="cc"><circle cx="100" cy="100" r="48"/></clipPath>
+    <g clip-path="url(#cc)"><rect x="40" y="52" width="120" height="48" fill="#FCD116"/><rect x="40" y="100" width="120" height="24" fill="#003893"/><rect x="40" y="124" width="120" height="30" fill="#CE1126"/></g>
+    <text font-family="Baloo" font-size="27" fill="#17689B" letter-spacing="3"><textPath href="#arcoA" startOffset="50%" text-anchor="middle">MADE IN</textPath></text>
+    <text font-family="Baloo" font-size="27" fill="#17689B" letter-spacing="3"><textPath href="#arcoB" startOffset="50%" text-anchor="middle" dy="0">COLOMBIA</textPath></text>
+    <g fill="#17689B"><circle cx="30" cy="100" r="4"/><circle cx="170" cy="100" r="4"/></g>
+  </svg>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="check"><path d="M8 32 L24 48 L54 10" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32 L24 48 L54 10" fill="none" stroke="#3C8B3A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="cruz"><path d="M12 12 L48 48 M48 12 L12 48" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M12 12 L48 48 M48 12 L12 48" stroke="#D9483B" stroke-width="9" stroke-linecap="round"/></g>
+    </defs>
+  </svg>
+</div>
+
+<div id="panel">
+  <h2>Calendario Boogaloo</h2>
+  <p>Haz clic en un día para cambiarlo:<br><b>normal → ✓ abierto → ✗ cerrado → ★ evento → normal</b></p>
+  <label>Mes</label><input id="f-mes" type="month">
+  <label>Idioma</label><select id="f-lang"><option value="ja">日本語</option><option value="es">Español</option></select>
+  <label>Tema</label><select id="f-tema"><option>normal</option><option>navidad</option><option>halloween</option><option>anio-nuevo</option></select>
+  <label>Copia esto en <code id="f-arch"></code></label>
+  <textarea id="f-out" readonly></textarea>
+  <button id="f-copiar">Copiar</button>
+  <p style="margin-top:14px;color:#aaa">Para sacar los PNG (japonés y español):<br><code>./render.sh 2026-12</code></p>
+</div>
+
+<script>
+const Q = new URLSearchParams(location.search);
+const hoy = new Date();
+const mesQ = Q.get('mes') || `${hoy.getFullYear()}-${String(hoy.getMonth()+2>12?1:hoy.getMonth()+2).padStart(2,'0')}`;
+const LANG = Q.get('lang') || 'ja';
+if (Q.get('render')) document.body.classList.add('render');
+document.body.classList.add(LANG);
+
+const T = {
+  ja: { sem:['月','火','水','木','金','土','日'], kicker:'カレンダー', titulo:(m)=>`${m}月の営業日`,
+        abierto:'Open', cel:'Closed', evento:'¡イベント!' },
+  es: { sem:['LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO','DOMINGO'], kicker:'CALENDARIO',
+        titulo:(m)=>['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'][m-1],
+        abierto:'Abierto', cel:'Cerrado', evento:'¡Evento!' },
+};
+const CLAVES = ['lun','mar','mie','jue','vie','sab','dom'];
+
+const TEMAS = {
+  normal:    { oso:'oso_arepa.png',     estrella:['#F7B21E','#E8541E'], cabC:'#17689B', cabA:'#3C8B3A' },
+  navidad:   { oso:'oso_saludando.png', estrella:['#D9483B','#F7B21E'], cabC:'#B8322A', cabA:'#2F7D3A' },
+  halloween: { oso:'oso_bailando.png',  estrella:['#7B4BA8','#5A2E86'], cabC:'#4A2C5E', cabA:'#3C8B3A' },
+  'anio-nuevo': { oso:'oso_bailando.png', estrella:['#D9483B','#F7B21E'], cabC:'#B8322A', cabA:'#C9952B' },
+};
+
+function cargar(src){ return new Promise(r=>{ const s=document.createElement('script'); s.src=src; s.onload=r; s.onerror=r; document.head.appendChild(s); }); }
+
+(async function(){
+  await cargar('meses/base.js');
+  window.MES = null;
+  await cargar(`meses/${mesQ}.js`);
+  const [qa, qm] = mesQ.split('-').map(Number);
+  const cfg = Object.assign({}, BASE, window.MES || {}, { anio:(window.MES&&MES.anio)||qa, mes:(window.MES&&MES.mes)||qm });
+  cfg.dias = Object.assign({}, (window.MES&&MES.dias)||{});
+  window.CFG = cfg;
+  pintar();
+  panel();
+  document.body.dataset.listo = '1';
+})();
+
+function estadoDe(d){
+  const v = CFG.dias[d];
+  if (!v) return {};
+  return typeof v === 'string' ? {estado:v} : v;
+}
+
+function pintar(){
+  const L = T[LANG], cfg = CFG, tema = TEMAS[cfg.tema] || TEMAS.normal;
+  const r = document.documentElement.style;
+  r.setProperty('--estrella', tema.estrella[0]); r.setProperty('--estrella2', tema.estrella[1]);
+  r.setProperty('--cab-cerrado', tema.cabC); r.setProperty('--cab-abierto', tema.cabA);
+  document.getElementById('oso').src = 'assets/' + (cfg.oso || tema.oso);
+
+  document.getElementById('kicker').textContent = L.kicker;
+  document.getElementById('mes-txt').textContent = L.titulo(cfg.mes);
+  document.getElementById('anio-txt').textContent = cfg.anio;
+  cfg.lema[LANG].forEach((t,i)=>document.getElementById('lema'+(i+1)).textContent = t);
+  document.getElementById('abierto-txt').textContent = L.abierto;
+  document.getElementById('cerrado-txt').textContent = cfg.cerrado_texto[LANG];
+  document.getElementById('horas').innerHTML = cfg.horario[LANG].map(([k,v])=>`<div class="col"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  document.getElementById('dir').innerHTML = cfg.direccion.join('<br>');
+
+  const cal = document.getElementById('cal');
+  const cerradoCol = CLAVES.map(k=>cfg.cerrado_semana.includes(k));
+  let h = L.sem.map((s,i)=>`<div class="cab ${cerradoCol[i]?'c':'o'}">${s}</div>`).join('');
+  const primero = (new Date(cfg.anio, cfg.mes-1, 1).getDay()+6)%7;
+  const nd = new Date(cfg.anio, cfg.mes, 0).getDate();
+  for (let i=0;i<42;i++){
+    const d = i - primero + 1, col = i%7;
+    if (d<1 || d>nd){ h += `<div class="dia ${cerradoCol[col]?'gris':''}" data-vacio="1"></div>`; continue; }
+    const e = estadoDe(d);
+    const abre = e.estado ? e.estado !== 'cerrado' : !cerradoCol[col];
+    let inner = `<div class="n">${d}</div>`, cls = abre ? '' : 'gris';
+    if (e.estado === 'evento'){
+      inner += `<svg class="estrella" viewBox="0 0 120 110"><use href="#estrella"/></svg>`;
+      inner += `<svg class="ico" viewBox="0 0 60 60" style="bottom:auto;top:10px;right:24px;width:46px;height:46px"><use href="#check"/></svg>`;
+      inner += `<div class="evtxt">${(e.texto&&e.texto[LANG]) || L.evento}</div>`;
+    } else if (abre){
+      inner += `<svg class="ico" viewBox="0 0 60 60"><use href="#check"/></svg>`;
+    } else if (e.estado === 'cerrado'){
+      inner += `<svg class="ico" viewBox="0 0 60 60"><use href="#cruz"/></svg>`;
+    }
+    if (e.sticker){ cls += ' sticker-on'; inner += sticker(e.sticker); }
+    h += `<div class="dia ${cls}" data-d="${d}">${inner}</div>`;
+  }
+  cal.innerHTML = h + `<svg width="0" height="0" style="position:absolute"><defs><path id="estrella" d="${estrellaPath()}" fill="var(--estrella)" stroke="var(--estrella2)" stroke-width="4" stroke-linejoin="round"/></defs></svg>`;
+  etiquetaCerrado(cerradoCol, primero);
+  decorar(cfg.tema);
+}
+
+function sticker(s){
+  const map = { navidad:['Merry','Christmas!'], 'anio-nuevo':['Happy','New Year!'], halloween:['Happy','Halloween!'] };
+  const [a,b] = map[s] || [s,''];
+  return `<div class="sticker">${a}<small>${b}</small></div>`;
+}
+
+function estrellaPath(){
+  // estrella de 12 puntas irregular, determinista
+  const pts=[], n=12, R=[54,44,56,46,52,42,55,45,50,43,57,46];
+  for(let i=0;i<n*2;i++){ const a=Math.PI*i/n - Math.PI/2, rr = i%2? 26 : R[i/2]; pts.push([60+Math.cos(a)*rr, 55+Math.sin(a)*rr*.92]); }
+  return 'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')+'Z';
+}
+
+function etiquetaCerrado(cerradoCol, primero){
+  // "✗ Closed/休業日" en las celdas vacías del principio si caen en columnas cerradas
+  let n=0; for(let i=0;i<primero;i++) if(cerradoCol[i]) n++;
+  const old=document.getElementById('cerrado-cel'); if(old) old.remove();
+  if (n<2) return;
+  const cw = (1024-12)/7, top = 476+6+62, rh = (762-12-62)/6;
+  const el = document.createElement('div'); el.id='cerrado-cel';
+  el.style.left = (28+6)+'px'; el.style.top = top+'px'; el.style.width = (cw*n)+'px'; el.style.height = rh+'px';
+  el.innerHTML = `<svg width="34" height="34" viewBox="0 0 60 60"><use href="#cruz"/></svg>${T[LANG].cel}<span>/休業日</span>`;
+  document.getElementById('lienzo').appendChild(el);
+}
+
+/* ---------- decoraciones por tema (SVG, sin imágenes externas) ---------- */
+function copo(x,y,s,o){ return `<svg class="deco" style="left:${x}px;top:${y}px;width:${s}px;opacity:${o}" viewBox="-20 -20 40 40"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round">${[0,60,120].map(a=>`<g transform="rotate(${a})"><path d="M0 -17 V17 M-5 -12 L0 -7 L5 -12 M-5 12 L0 7 L5 12"/></g>`).join('')}</g></svg>`; }
+function acebo(x,y,s,rot){ return `<svg class="deco" style="left:${x}px;top:${y}px;width:${s}px;transform:rotate(${rot}deg)" viewBox="0 0 120 90">
+  <path d="M60 50 C40 20 14 30 6 14 C16 16 20 6 28 10 C30 0 40 4 42 0 C46 14 58 22 60 50Z" fill="#2F7D3A" stroke="#1E4F25" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 50 C80 20 106 30 114 14 C104 16 100 6 92 10 C90 0 80 4 78 0 C74 14 62 22 60 50Z" fill="#3C9445" stroke="#1E4F25" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="52" cy="58" r="10" fill="#D9483B" stroke="#8E2019" stroke-width="3"/><circle cx="68" cy="58" r="10" fill="#D9483B" stroke="#8E2019" stroke-width="3"/><circle cx="60" cy="72" r="10" fill="#D9483B" stroke="#8E2019" stroke-width="3"/>
+  <circle cx="49" cy="55" r="3" fill="#fff" opacity=".7"/><circle cx="65" cy="55" r="3" fill="#fff" opacity=".7"/></svg>`; }
+function luces(x,y,w){ const n=11, cols=['#D9483B','#F7D046','#2F9E57','#2E86DE','#F28C28'];
+  let s=`<svg class="deco" style="left:${x}px;top:${y}px;width:${w}px" viewBox="0 0 ${w} 60"><path d="M0 8 Q${w/4} 40 ${w/2} 14 T${w} 10" fill="none" stroke="#2E3B2A" stroke-width="3"/>`;
+  for(let i=1;i<n;i++){ const t=i/n, px=t*w, py= t<.5 ? 8+ (Math.sin(t*2*Math.PI)*22+ (t*2)*6) : 14+Math.sin((t-.5)*2*Math.PI)*18 - (t-.5)*8;
+    s+=`<g transform="translate(${px.toFixed(1)} ${(py+6).toFixed(1)}) rotate(${i%2?12:-12})"><rect x="-4" y="-4" width="8" height="8" fill="#2E3B2A"/><ellipse cx="0" cy="12" rx="8" ry="12" fill="${cols[i%5]}" stroke="#fff" stroke-width="2"/></g>`; }
+  return s+'</svg>'; }
+function guirnalda(x,y,w){ let s=`<svg class="deco" style="left:${x}px;top:${y}px;width:${w}px" viewBox="0 0 ${w} 90">`;
+  for(let i=0;i<26;i++){ const px=20+i*(w-40)/25, py=40+Math.sin(i*.9)*6; s+=`<ellipse cx="${px.toFixed(0)}" cy="${py.toFixed(0)}" rx="26" ry="11" transform="rotate(${(i*37)%60-30} ${px.toFixed(0)} ${py.toFixed(0)})" fill="${i%2?'#2F7D3A':'#3C9445'}" stroke="#1E4F25" stroke-width="2.5"/>`; }
+  const orn=[[.18,'#D9483B'],[.36,'#F7D046'],[.5,'#2E86DE'],[.64,'#D9483B'],[.82,'#F7D046']];
+  orn.forEach(([t,c])=>{ const px=t*w; s+=`<circle cx="${px}" cy="56" r="15" fill="${c}" stroke="#3F2223" stroke-width="3"/><rect x="${px-6}" y="36" width="12" height="7" fill="#C9952B" stroke="#3F2223" stroke-width="2"/><circle cx="${px-5}" cy="51" r="4" fill="#fff" opacity=".7"/>`; });
+  return s+'</svg>'; }
+function regalo(x,y,s,c1,c2,rot){ return `<svg class="deco" style="left:${x}px;top:${y}px;width:${s}px;transform:rotate(${rot}deg)" viewBox="0 0 80 84">
+  <rect x="6" y="30" width="68" height="50" rx="4" fill="${c1}" stroke="#3F2223" stroke-width="3.5"/><rect x="2" y="20" width="76" height="16" rx="3" fill="${c1}" stroke="#3F2223" stroke-width="3.5"/>
+  <rect x="34" y="20" width="12" height="60" fill="${c2}" stroke="#3F2223" stroke-width="3"/>
+  <path d="M40 20 C20 2 10 14 22 20 M40 20 C60 2 70 14 58 20" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round"/></svg>`; }
+function gorro(){ // gorro de Papá Noel sobre el sombrero del oso
+  return `<svg class="deco" style="left:812px;top:-4px;width:150px;transform:rotate(14deg)" viewBox="0 0 150 120">
+  <path d="M18 92 C30 40 70 8 112 16 C130 20 140 40 134 62 C124 46 110 40 100 46 C96 64 98 80 104 92Z" fill="#D9483B" stroke="#3F2223" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="8" y="84" width="110" height="26" rx="13" fill="#fff" stroke="#3F2223" stroke-width="4"/>
+  <circle cx="134" cy="66" r="14" fill="#fff" stroke="#3F2223" stroke-width="4"/></svg>`; }
+
+function decorar(tema){
+  const f = document.getElementById('deco-fondo'), c = document.getElementById('deco-cal');
+  f.innerHTML = ''; c.innerHTML = '';
+  if (tema === 'navidad' || tema === 'anio-nuevo'){
+    const copos = [[520,60,44,.55],[600,190,30,.45],[470,150,26,.4],[20,450,34,.4],[640,30,24,.35],[990,470,30,.4],[560,250,22,.35],[420,30,30,.4]];
+    f.innerHTML = copos.map(p=>copo(...p)).join('');
+    c.innerHTML = luces(60,404,560) + acebo(-22,414,104,-24) + guirnalda(390,1176,430)
+      + regalo(560,396,62,'#2F7D3A','#F7D046',-8) + (tema==='navidad'?gorro():'');
+  }
+  if (tema === 'halloween'){
+    f.innerHTML = [[560,60],[640,170],[470,120]].map(([x,y])=>`<div class="deco" style="left:${x}px;top:${y}px;font-size:46px">🦇</div>`).join('');
+    c.innerHTML = `<div class="deco" style="left:470px;top:1180px;font-size:64px">🎃</div>`;
+  }
+}
+
+/* ---------- panel de edición ---------- */
+function panel(){
+  if (Q.get('render')) return;
+  document.body.classList.add('edit');
+  const fm = document.getElementById('f-mes'), fl = document.getElementById('f-lang'), ft = document.getElementById('f-tema');
+  fm.value = mesQ; fl.value = LANG; ft.value = CFG.tema;
+  fm.onchange = fl.onchange = () => { location.search = `?mes=${fm.value}&lang=${fl.value}`; };
+  ft.onchange = () => { CFG.tema = ft.value; pintar(); salida(); };
+  document.getElementById('cal').addEventListener('click', ev=>{
+    const el = ev.target.closest('.dia[data-d]'); if(!el) return;
+    const d = +el.dataset.d, e = estadoDe(d), ciclo = [undefined,'abierto','cerrado','evento'];
+    const sig = ciclo[(ciclo.indexOf(e.estado)+1)%ciclo.length];
+    if (!sig) delete CFG.dias[d]; else CFG.dias[d] = e.sticker||e.texto ? Object.assign({}, e, {estado:sig}) : sig;
+    pintar(); salida();
+  });
+  document.getElementById('f-copiar').onclick = () => navigator.clipboard.writeText(document.getElementById('f-out').value);
+  salida();
+}
+function salida(){
+  document.getElementById('f-arch').textContent = `meses/${mesQ}.js`;
+  const dias = Object.entries(CFG.dias).map(([d,v])=>`    ${d}: ${JSON.stringify(v).replace(/"(\w+)":/g,'$1: ').replace(/"/g,"'")},`).join('\n');
+  document.getElementById('f-out').value =
+`window.MES = {
+  anio: ${CFG.anio},
+  mes: ${CFG.mes},
+  tema: '${CFG.tema}',
+  dias: {
+${dias}
+  },
+};`;
+}
+</script>
+</body>
+</html>

@@ -42,6 +42,7 @@ const NAV_GUEST = [
   { id: 'historia', href: 'about.html', key: 'abNavHistoria' },
   { id: 'blog', href: 'blog.html', key: 'blogNavLabel' },
   { id: 'eventos', href: 'eventos.html', key: 'evNavLabel' },
+  { id: 'calendario', href: 'calendario/index.html', key: 'navCalendario' },
   { id: 'maps', href: GOOGLE_MAPS_URL, ext: true, text: 'Google Maps' },
   { id: 'uber', href: UBER_EATS_URL, ext: true, key: 'pubNavUber' },
 ];

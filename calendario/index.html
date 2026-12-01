@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TD4LF6K3');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calendario — Boogaloo</title>
+<meta name="description" content="Calendario mensual de Boogaloo en Nagoya: días y horarios de atención, días cerrados y eventos. / 営業日カレンダー" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Calendario — Boogaloo" />
+<meta property="og:description" content="Días y horarios de atención de Boogaloo, Nagoya. / 営業日カレンダー" />
+<meta property="og:url" content="https://boogaloo.cafe/calendario/" />
+<link rel="canonical" href="https://boogaloo.cafe/calendario/" />
+<script src="../js/theme.js"></script>
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../css/styles.css" />
+<style>
+  .cl-wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 48px; }
+  .cl-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .cl-months, .cl-langs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cl-chip {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cl-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .cl-chip:focus-visible { outline: 3px solid var(--co-blue); outline-offset: 2px; }
+  .cl-stage { position: relative; width: 100%; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #f6a431; }
+  .cl-stage iframe { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; border: 0; transform-origin: 0 0; }
+  .cl-note { margin: 14px 2px 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.55; }
+  .cl-note a { color: var(--accent); }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TD4LF6K3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <div id="cl-header-mount"></div>
+
+  <main class="cl-wrap">
+    <div class="cl-controls">
+      <div class="cl-months" id="cl-months" role="group"></div>
+      <div class="cl-langs" id="cl-langs" role="group"></div>
+    </div>
+    <div class="cl-stage" id="cl-stage">
+      <iframe id="cl-frame" title="Calendario Boogaloo" loading="eager"></iframe>
+    </div>
+    <p class="cl-note" id="cl-note"></p>
+  </main>
+
+  <div id="cl-footer-mount"></div>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/track.js"></script>
+  <script src="calendario.js"></script>
+</body>
+</html>

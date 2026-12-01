@@ -460,6 +460,7 @@ const STRINGS = {
     // Página "Nuestra historia" (about.html)
     abNavHistoria: 'Nuestra historia',
     blogNavLabel: 'Blog',
+    navCalendario: 'Calendario',
     blogPageLabel: 'Blog',
     blogHeroTitle: 'Blog',
     blogStory1Title: 'La Toyota que llegó antes que Japón',
@@ -1102,6 +1103,7 @@ const STRINGS = {
     // "Our story" page (about.html)
     abNavHistoria: 'Our story',
     blogNavLabel: 'Blog',
+    navCalendario: 'Calendar',
     blogPageLabel: 'Blog',
     blogHeroTitle: 'Blog',
     blogStory1Title: 'The Toyota That Arrived Before Japan Did',
@@ -1744,6 +1746,7 @@ const STRINGS = {
     // 「私たちの物語」ページ (about.html)
     abNavHistoria: '私たちの物語',
     blogNavLabel: 'ブログ',
+    navCalendario: '営業日カレンダー',
     blogPageLabel: 'ブログ',
     blogHeroTitle: 'Blog',
     blogStory1Title: '日本より先に届いたトヨタ',
@@ -2386,6 +2389,7 @@ const STRINGS = {
     // Página "Nossa história" (about.html)
     abNavHistoria: 'Nossa história',
     blogNavLabel: 'Blog',
+    navCalendario: 'Calendário',
     blogPageLabel: 'Blog',
     blogHeroTitle: 'Blog',
     blogStory1Title: 'A Toyota que chegou antes do Japão',

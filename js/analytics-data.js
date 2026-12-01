@@ -14,6 +14,7 @@ const AN_PAGES = {
   links: L('Enlaces (Instagram)', 'Links (Instagram)', 'リンク集（Instagram）', 'Links (Instagram)'),
   trabajos: L('Trabajos', 'Jobs', '求人', 'Vagas'),
   navidad: L('Navidad', 'Christmas', 'クリスマス', 'Natal'),
+  calendario: L('Calendario', 'Calendar', '営業日カレンダー', 'Calendário'),
   otra: L('Otra', 'Other', 'その他', 'Outra'),
 };
 
